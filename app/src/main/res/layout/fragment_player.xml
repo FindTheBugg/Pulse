@@ -15,11 +15,10 @@
         android:id="@+id/albumCover"
         android:layout_width="240dp"
         android:layout_height="240dp"
-        android:background="@drawable/bg_cover"
+        android:background="@drawable/ic_player_cover_placeholder"
         android:clipToOutline="true"
         android:contentDescription="Обложка трека"
-        android:scaleType="centerCrop"
-        android:src="@drawable/ic_cover_placeholder" />
+        android:scaleType="centerCrop" />
 
 
     <TextView

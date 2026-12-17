@@ -23,6 +23,7 @@ import com.example.pulse.data.Track
 import com.example.pulse.databinding.FragmentPlaylistDetailBinding
 import com.example.pulse.ui.common.SheetAction
 import com.example.pulse.ui.common.TrackOptionsSheet
+import com.example.pulse.ui.common.showMessage
 import com.example.pulse.ui.library.TrackAdapter
 import com.example.pulse.ui.player.PlayerViewModel
 import kotlinx.coroutines.launch
@@ -61,7 +62,7 @@ class PlaylistDetailFragment : Fragment(R.layout.fragment_playlist_detail) {
         }
         binding.btnPlayPlaylist.setOnClickListener {
             if (currentTracks.isEmpty()) {
-                Toast.makeText(requireContext(), "В плейлисте нет треков", Toast.LENGTH_SHORT).show()
+                showMessage("В плейлисте нет треков")
             } else {
                 playerViewModel.onPlayPlaylist(currentTracks)
             }

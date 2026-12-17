@@ -26,6 +26,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.pulse.data.CoverStore
 import com.example.pulse.databinding.ActivityMainBinding
+import com.example.pulse.ui.common.AppMessages
+import com.example.pulse.ui.common.PulseSnackbar
+import com.example.pulse.ui.common.showMessage
 import com.example.pulse.ui.library.LibraryFragment
 import com.example.pulse.ui.overview.OverviewFragment
 import com.example.pulse.ui.player.PlayerFragment
@@ -105,8 +108,8 @@ class MainActivity : AppCompatActivity() {
                 launch {
                     updateViewModel.events.collect { event ->
                         when (event) {
-                            is UpdateEvent.Message ->
-                                Toast.makeText(this@MainActivity, event.text, Toast.LENGTH_LONG).show()
+                            is UpdateEvent.Message
+                            -> showMessage(event.text, long = true)
                             is UpdateEvent.ReadyToInstall -> installApk(event.file)
                         }
                     }
@@ -114,6 +117,9 @@ class MainActivity : AppCompatActivity() {
 
                 launch {
                     updateViewModel.downloadProgress.collect { showDownloadProgress(it) }
+                }
+                launch {
+                    AppMessages.events.collect { showMessage(it) }
                 }
             }
         }
@@ -161,7 +167,7 @@ class MainActivity : AppCompatActivity() {
                             if (cached != null) {
                                 mini.miniCover.setImageBitmap(cached)
                             } else {
-                                mini.miniCover.setImageResource(R.drawable.ic_cover_placeholder)
+                                mini.miniCover.setImageResource(R.drawable.ic_player_cover_placeholder)
                                 coverStore.loadBitmap(track)?.let { mini.miniCover.setImageBitmap(it) }
                             }
                         }
@@ -183,11 +189,7 @@ class MainActivity : AppCompatActivity() {
     private fun installApk(file: File) {
         if (!packageManager.canRequestPackageInstalls()) {
             updateViewModel.awaitingInstallPermission = file
-            Toast.makeText(
-                this,
-                "Разреши установку обновлений для Pulse и вернись в приложение",
-                Toast.LENGTH_LONG
-            ).show()
+            showMessage("Разреши установку обновлений для Pulse и вернись в приложение", long = true)
             startActivity(
                 Intent(
                     Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
@@ -212,6 +214,11 @@ class MainActivity : AppCompatActivity() {
             updateViewModel.awaitingInstallPermission = null
             installApk(waiting)
         }
+    }
+
+    override fun onDestroy() {
+        PulseSnackbar.clear()
+        super.onDestroy()
     }
 
     private fun setupWindowInsets() {

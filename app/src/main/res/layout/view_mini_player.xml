@@ -63,7 +63,7 @@
             android:clipToOutline="true"
             android:contentDescription="Обложка"
             android:scaleType="centerCrop"
-            android:src="@drawable/ic_cover_placeholder" />
+            android:src="@drawable/ic_player_cover_placeholder" />
 
         <ImageButton
             android:id="@+id/btnMiniPrevious"

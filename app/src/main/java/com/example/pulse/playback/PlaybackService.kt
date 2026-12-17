@@ -18,6 +18,7 @@ import com.example.pulse.data.CoverStore
 import com.example.pulse.data.PlayStatsRepository
 import com.example.pulse.data.PlaybackIssues
 import com.example.pulse.data.PlaybackStore
+import com.example.pulse.ui.common.AppMessages
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -112,22 +113,20 @@ class PlaybackService : MediaSessionService() {
 
                 if (consecutiveErrors >= player.mediaItemCount) {
                     consecutiveErrors = 0
-                    Toast.makeText(
+                    AppMessages.post(
                         this@PlaybackService,
-                        "Не удалось воспроизвести треки. Проверь, что файлы на месте",
-                        Toast.LENGTH_LONG
-                    ).show()
+                        "Не удалось воспроизвести треки. Проверь, что файлы на месте"
+                    )
                     player.stop()
                     return
                 }
 
                 val fileProblem = error.errorCode == PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ||
                         error.errorCode == PlaybackException.ERROR_CODE_IO_NO_PERMISSION
-                Toast.makeText(
+                AppMessages.post(
                     this@PlaybackService,
-                    if (fileProblem) "Файл недоступен, пропускаю" else "Не удалось воспроизвести трек, пропускаю",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    if (fileProblem) "Файл недоступен, пропускаю" else "Не удалось воспроизвести трек, пропускаю"
+                )
 
                 when {
                     player.hasNextMediaItem() -> player.seekToNextMediaItem()

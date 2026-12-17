@@ -67,8 +67,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="start"
-        android:text="created by Gurtovoy Vadim v26.11.10"
-        android:textColor="@color/text_secondary"
+        android:text="created by Gurtovoy Vadim v26.12.10"
+        android:textColor="@color/text_primary"
         android:textSize="12sp" />
 
 </LinearLayout>

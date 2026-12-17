@@ -13,6 +13,7 @@ import com.example.pulse.R
 import com.example.pulse.data.CoverStore
 import com.example.pulse.data.RepeatMode
 import com.example.pulse.databinding.FragmentPlayerBinding
+import com.example.pulse.ui.common.showMessage
 import kotlinx.coroutines.launch
 import com.example.pulse.ui.player.PlayerViewModel
 import kotlinx.coroutines.flow.collectLatest
@@ -37,11 +38,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
     private fun setupButtons() {
         binding.btnPlayPause.setOnClickListener {
             if (!playerViewModel.hasTrack) {
-                Toast.makeText(
-                    requireContext(),
-                    "Сначала выбери трек",
-                    Toast.LENGTH_SHORT
-                ).show()
+                showMessage("Сначала выбери трек")
             } else {
                 playerViewModel.onPlayPauseClick()
             }
@@ -55,11 +52,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
         binding.btnShuffle.setOnClickListener {
             val willBeOn = !playerViewModel.playerState.value.shuffleEnabled
             playerViewModel.onShuffleClick()
-            Toast.makeText(
-                requireContext(),
-                if (willBeOn) "Перемешивание включено" else "Перемешивание выключено",
-                Toast.LENGTH_SHORT
-            ).show()
+            showMessage(if (willBeOn) "Перемешивание включено" else "Перемешивание выключено")
         }
 
         binding.btnRepeat.setOnClickListener {
@@ -69,15 +62,11 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
                 RepeatMode.ONE -> RepeatMode.OFF
             }
             playerViewModel.onRepeatClick()
-            Toast.makeText(
-                requireContext(),
-                when (next) {
-                    RepeatMode.OFF -> "Повтор выключен"
-                    RepeatMode.ALL -> "Повтор всего списка"
-                    RepeatMode.ONE -> "Повтор одного трека"
-                },
-                Toast.LENGTH_SHORT
-            ).show()
+         showMessage(when (next) {
+             RepeatMode.OFF -> "Повтор выключен"
+             RepeatMode.ALL -> "Повтор всего списка"
+             RepeatMode.ONE -> "Повтор одного трека"
+         })
         }
     }
 
@@ -116,7 +105,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
                         if (track == null) {
                             binding.tvTrackTitle.text = "Трек не выбран"
                             binding.tvTrackArtist.text = "Выбери музыку в коллекции"
-                            binding.albumCover.setImageResource(R.drawable.ic_cover_placeholder)
+                            binding.albumCover.setImageResource(R.drawable.ic_player_cover_placeholder)
                             return@collectLatest
                         }
                         binding.tvTrackTitle.text = track.title
@@ -126,7 +115,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
                         if (cached != null) {
                             binding.albumCover.setImageBitmap(cached)
                         } else {
-                            binding.albumCover.setImageResource(R.drawable.ic_cover_placeholder)
+                            binding.albumCover.setImageResource(R.drawable.ic_player_cover_placeholder)
                             coverStore.loadBitmap(track)?.let { binding.albumCover.setImageBitmap(it) }
                         }
                     }

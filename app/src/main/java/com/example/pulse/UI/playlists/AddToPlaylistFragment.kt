@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pulse.R
 import com.example.pulse.databinding.FragmentChoiceBinding
 import com.example.pulse.ui.common.ChoiceAdapter
+import com.example.pulse.ui.common.showMessage
 import kotlinx.coroutines.launch
 
 class AddToPlaylistFragment : Fragment(R.layout.fragment_choice) {
@@ -65,11 +66,7 @@ class AddToPlaylistFragment : Fragment(R.layout.fragment_choice) {
         val ids = choiceAdapter.getSelectedIds()
         viewLifecycleOwner.lifecycleScope.launch {
             val added = viewModel.confirm(ids)
-            Toast.makeText(
-                requireContext(),
-                if (added > 0) "Добавлено в плейлистов: $added" else "Ничего не добавлено",
-                Toast.LENGTH_SHORT
-            ).show()
+            showMessage(if (added > 0) "Добавлено в плейлистов: $added" else "Ничего не добавлено")
             parentFragmentManager.popBackStack()
         }
     }
