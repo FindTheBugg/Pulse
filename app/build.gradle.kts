@@ -13,7 +13,7 @@ android {
         applicationId = "com.example.pulse"
         minSdk = 28
         targetSdk = 37
-        versionCode = 261110
+        versionCode = 261210
         versionName = "26.12.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
